@@ -58,8 +58,6 @@ fun DashboardScreen(
 ) {
 
 
-//    val progress = steps.toFloat() / goal
-
 
     val context = LocalContext.current
 

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "656436196086",
+    "project_id": "fitnessstepcounter",
+    "storage_bucket": "fitnessstepcounter.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:656436196086:android:f56736ad8b20a7f5fcf2d7",
+        "android_client_info": {
+          "package_name": "s3645164.fitnessstepcounter.prudhvi"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCR6As8KWP8MtEIgJQuxL2Lrr5kB9cvbMA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

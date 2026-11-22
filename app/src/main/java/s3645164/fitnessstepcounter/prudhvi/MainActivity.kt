@@ -39,6 +39,8 @@ import androidx.navigation.compose.rememberNavController
 import kotlinx.coroutines.delay
 import s3645164.fitnessstepcounter.prudhvi.ui.theme.FitnessStepsCounter
 
+
+
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -100,6 +102,12 @@ fun AppNavigationMain() {
                 onBackToLogin = {
                     navController.popBackStack()
                 }
+            )
+        }
+
+        composable(Screen.Home.route) {
+            DashboardScreen(
+                navController = navController
             )
         }
 
