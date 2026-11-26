@@ -183,9 +183,8 @@ fun UserLoginScreen(
                                 password
                             )
 
-                            onLoginSuccess.invoke()
 
-//                            loginUser(testerData, context, onLoginSuccess)
+                            loginUser(testerData, context, onLoginSuccess)
                         }
 
                     }
