@@ -24,6 +24,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DirectionsWalk
 import androidx.compose.material.icons.filled.LocalFireDepartment
+import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Route
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.WaterDrop
@@ -37,6 +38,7 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -46,16 +48,37 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import s3645164.fitnessstepcounter.prudhvi.ui.theme.C2
+import s3645164.fitnessstepcounter.prudhvi.viewmodel.DashboardViewModel
+import s3645164.fitnessstepcounter.prudhvi.viewmodel.GoalViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DashboardScreen(
     navController: NavHostController,
+    viewModel: DashboardViewModel = viewModel(),
+    goalViewModel: GoalViewModel = viewModel()
 ) {
+
+    val latestSession by viewModel.latestSession.collectAsState()
+
+    val steps = latestSession?.steps ?: 0
+
+    val goalState by goalViewModel.uiState.collectAsState()
+    val goal = goalState.stepGoal
+
+    val caloriesState by goalViewModel.uiState.collectAsState()
+    val caloriesGoal = goalState.calorieGoal
+
+    val progress =
+        steps.toFloat() / goal
+
+    val water by viewModel.water.collectAsState()
 
     val context = LocalContext.current
 
@@ -127,15 +150,15 @@ fun DashboardScreen(
         Spacer(modifier = Modifier.height(24.dp))
 
 
-//        GoalProgressCard(
-//            stepGoal = goal,
-//            currentSteps = steps,
-//            calorieGoal = caloriesGoal,
-//            currentCalories = latestSession?.calories?.div(1000f) ?: 0f,
-//            onStartWalking = {
-//                navController.navigate(Screen.StartWalking.route)
-//            }
-//        )
+        GoalProgressCard(
+            stepGoal = goal,
+            currentSteps = steps,
+            calorieGoal = caloriesGoal,
+            currentCalories = latestSession?.calories?.div(1000f) ?: 0f,
+            onStartWalking = {
+                navController.navigate(Screen.StartWalking.route)
+            }
+        )
 
         Spacer(modifier = Modifier.height(16.dp))
 
@@ -143,7 +166,7 @@ fun DashboardScreen(
         Button(
 
             onClick = {
-//                navController.navigate(Screen.StartWalking.route)
+                navController.navigate(Screen.StartWalking.route)
             },
             colors = ButtonDefaults.buttonColors(
                 containerColor = C2
@@ -181,8 +204,7 @@ fun DashboardScreen(
 
                 title = "Distance\nCovered",
 
-//                value = String.format("%.1f", latestSession?.distance ?: 0f),
-                value = "1",
+                value = String.format("%.1f", latestSession?.distance ?: 0f),
 
                 unit = "km",
 
@@ -198,8 +220,7 @@ fun DashboardScreen(
 
                 title = "Calories\nBurnt",
 
-//                value = String.format("%.1f", latestSession?.calories?.div(1000f) ?: 0f),
-                value = "1",
+                value = String.format("%.1f", latestSession?.calories?.div(1000f) ?: 0f),
 
                 unit = "kCal",
 
@@ -225,8 +246,9 @@ fun DashboardScreen(
 
                 title = "Activity\nTime",
 
-//                value = formatDuration(latestSession?.duration ?: 0L),
-                value = "1",
+                value = formatDuration(
+                    latestSession?.duration ?: 0L
+                ),
 
                 unit = "",
 
@@ -240,11 +262,11 @@ fun DashboardScreen(
 
                 modifier = Modifier.weight(1f),
 
-                glasses = 10,
+                glasses = water,
 
                 onAddWater = {
 
-//                    viewModel.addWater()
+                    viewModel.addWater()
 
                 }
 
@@ -287,8 +309,7 @@ fun DashboardScreen(
 
                 Text(
 
-//                    text = "$steps",
-                    text = "235",
+                    text = "$steps",
 
                     fontSize = 48.sp,
 
@@ -300,10 +321,7 @@ fun DashboardScreen(
 
                 LinearProgressIndicator(
 
-                    progress = {
-                        50.0f
-//                        progress
-                    },
+                    progress = { progress },
 
                     modifier = Modifier
                         .fillMaxWidth()
@@ -314,7 +332,7 @@ fun DashboardScreen(
 
                 Spacer(modifier = Modifier.height(10.dp))
 
-                Text("345 / 500 Steps")
+                Text("$steps / $goal Steps")
 
             }
 
@@ -793,11 +811,13 @@ fun GoalProgressCard(
             }
 
 
+
         }
 
     }
 
 }
+
 
 
 @Composable

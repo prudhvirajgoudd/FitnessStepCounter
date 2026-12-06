@@ -38,7 +38,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import kotlinx.coroutines.delay
 import s3645164.fitnessstepcounter.prudhvi.ui.theme.FitnessStepsCounter
-
+import s3645164.fitnessstepcounter.prudhvi.uiscreens.StartWalkingScreen
 
 
 class MainActivity : ComponentActivity() {
@@ -75,9 +75,24 @@ fun AppNavigationMain() {
             SplashScreen(
                 onNavigate = {
 
+                    if (AppUserData.getLoginStatus(context)) {
+                        navController.navigate(Screen.Home.route) {
+
+                            popUpTo(Screen.Splash.route) {
+
+                                inclusive = true
+
+                            }
+
+                        }
+
+                    }else{
                         navController.navigate(Screen.Login.route) {
                             popUpTo(Screen.Splash.route) { inclusive = true }
                         }
+                    }
+
+
 
                 }
             )
@@ -111,6 +126,9 @@ fun AppNavigationMain() {
             )
         }
 
+        composable(Screen.StartWalking.route) {
+            StartWalkingScreen(navController)
+        }
 
 
 
@@ -123,6 +141,9 @@ sealed class Screen(val route: String) {
     object Register : Screen("register")
     object Home : Screen("home")
 
+    object StartWalking : Screen("start_walking")
+    object AboutApp : Screen("about_app")
+    object GoalSetting : Screen("goal_setting")
 
 
 }
