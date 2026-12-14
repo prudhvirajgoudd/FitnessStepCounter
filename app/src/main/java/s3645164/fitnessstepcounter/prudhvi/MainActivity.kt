@@ -37,8 +37,8 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import kotlinx.coroutines.delay
+import s3645164.fitnessstepcounter.prudhvi.ui.StartWalkingScreen
 import s3645164.fitnessstepcounter.prudhvi.ui.theme.FitnessStepsCounter
-import s3645164.fitnessstepcounter.prudhvi.uiscreens.StartWalkingScreen
 
 
 class MainActivity : ComponentActivity() {

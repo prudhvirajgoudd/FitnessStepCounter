@@ -70,6 +70,8 @@ dependencies {
 
     implementation(libs.material.icons.extended)
 
+    implementation(libs.mpandroidchart)
+
     val roomVersion = "2.7.0-alpha11" // 👈 Upgrade this
     implementation("androidx.room:room-runtime:$roomVersion")
     ksp("androidx.room:room-compiler:$roomVersion")

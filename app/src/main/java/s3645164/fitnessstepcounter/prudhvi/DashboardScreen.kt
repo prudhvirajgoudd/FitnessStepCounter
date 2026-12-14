@@ -57,7 +57,6 @@ import s3645164.fitnessstepcounter.prudhvi.ui.theme.C2
 import s3645164.fitnessstepcounter.prudhvi.viewmodel.DashboardViewModel
 import s3645164.fitnessstepcounter.prudhvi.viewmodel.GoalViewModel
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DashboardScreen(
     navController: NavHostController,

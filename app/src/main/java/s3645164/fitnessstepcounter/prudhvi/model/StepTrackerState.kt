@@ -1,4 +1,4 @@
-package madproject.deepaks3533898.fitnessstepscounter.model
+package s3645164.fitnessstepcounter.prudhvi.model
 
 
 data class StepTrackerState(

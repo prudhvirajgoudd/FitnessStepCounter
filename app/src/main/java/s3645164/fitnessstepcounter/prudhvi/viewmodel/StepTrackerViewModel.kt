@@ -13,8 +13,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
-import madproject.deepaks3533898.fitnessstepscounter.model.StepTrackerState
-import madproject.deepaks3533898.fitnessstepscounter.sensor.StepSensorManager
+import s3645164.fitnessstepcounter.prudhvi.model.StepTrackerState
+import s3645164.fitnessstepcounter.prudhvi.sensor.StepSensorManager
 import s3645164.fitnessstepcounter.prudhvi.data.local.DatabaseProvider
 import s3645164.fitnessstepcounter.prudhvi.data.local.StepSessionEntity
 import s3645164.fitnessstepcounter.prudhvi.data.repository.StepRepository

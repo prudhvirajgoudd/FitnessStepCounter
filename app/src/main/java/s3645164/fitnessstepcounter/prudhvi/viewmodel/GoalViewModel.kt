@@ -2,6 +2,7 @@ package s3645164.fitnessstepcounter.prudhvi.viewmodel
 
 
 
+
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope

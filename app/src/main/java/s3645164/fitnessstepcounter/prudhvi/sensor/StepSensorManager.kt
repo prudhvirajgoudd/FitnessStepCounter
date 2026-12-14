@@ -1,4 +1,4 @@
-package madproject.deepaks3533898.fitnessstepscounter.sensor
+package s3645164.fitnessstepcounter.prudhvi.sensor
 
 
 import android.content.Context

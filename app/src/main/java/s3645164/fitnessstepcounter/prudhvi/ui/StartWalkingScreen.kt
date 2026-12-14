@@ -1,4 +1,4 @@
-package s3645164.fitnessstepcounter.prudhvi.uiscreens
+package s3645164.fitnessstepcounter.prudhvi.ui
 
 
 import android.Manifest
@@ -27,9 +27,7 @@ import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.DirectionsWalk
 import androidx.compose.material.icons.filled.LocalFireDepartment
 import androidx.compose.material.icons.filled.Pause
-import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Route
 import androidx.compose.material.icons.filled.Save
 import androidx.compose.material.icons.filled.Timer
@@ -54,6 +52,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -437,7 +436,7 @@ fun FitnessCard(
 
     value: String,
 
-    icon: androidx.compose.ui.graphics.vector.ImageVector
+    icon: ImageVector
 
 ) {
 
