@@ -37,6 +37,9 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import kotlinx.coroutines.delay
+import s3645164.fitnessstepcounter.prudhvi.ui.AboutUsScreen
+import s3645164.fitnessstepcounter.prudhvi.ui.GoalSettingScreen
+import s3645164.fitnessstepcounter.prudhvi.ui.MainScreen
 import s3645164.fitnessstepcounter.prudhvi.ui.StartWalkingScreen
 import s3645164.fitnessstepcounter.prudhvi.ui.theme.FitnessStepsCounter
 
@@ -74,26 +77,20 @@ fun AppNavigationMain() {
         composable(Screen.Splash.route) {
             SplashScreen(
                 onNavigate = {
-
                     if (AppUserData.getLoginStatus(context)) {
+
                         navController.navigate(Screen.Home.route) {
-
                             popUpTo(Screen.Splash.route) {
-
                                 inclusive = true
-
                             }
-
                         }
 
-                    }else{
+
+                    } else {
                         navController.navigate(Screen.Login.route) {
                             popUpTo(Screen.Splash.route) { inclusive = true }
                         }
                     }
-
-
-
                 }
             )
         }
@@ -121,16 +118,22 @@ fun AppNavigationMain() {
         }
 
         composable(Screen.Home.route) {
-            DashboardScreen(
-                navController = navController
-            )
+            MainScreen(navController)
         }
+
+
 
         composable(Screen.StartWalking.route) {
             StartWalkingScreen(navController)
         }
 
+        composable(Screen.AboutApp.route) {
+            AboutUsScreen(navController)
+        }
 
+        composable(Screen.GoalSetting.route) {
+            GoalSettingScreen()
+        }
 
     }
 }
@@ -161,7 +164,6 @@ fun SplashScreen(onNavigate: () -> Unit) {
 
 }
 
-
 @Composable
 fun LaunchView() {
 
@@ -174,7 +176,6 @@ fun LaunchView() {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-
 
 
             Card(
@@ -224,7 +225,7 @@ fun LaunchView() {
 
 
                 Button(
-                    onClick = {  },
+                    onClick = { },
                     modifier = Modifier
                         .fillMaxWidth()
                         .align(Alignment.CenterHorizontally),
