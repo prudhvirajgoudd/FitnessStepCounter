@@ -6,7 +6,7 @@ import android.content.Context
 
 object AppUserData {
 
-    private const val PREF_NAME = "FITNESS_TESTER_PREFS"
+    private const val PREF_NAME = "FITNESS_STEP_COUNTER_APP_PREFS"
     private const val KEY_LOGIN_STATUS = "FITNESS_TESTER_LOGIN_STATUS"
     private const val DATA_STATUS = "DATA_LOGIN_STATUS"
     private const val KEY_USER_NAME = "FITNESS_TESTER_USERNAME"
